@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusAI | Auto Lecture Note Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .notes-meta {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .notes-status {
+      margin-top: 0.35rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .notes-status.is-error {
+      color: #ffb3c2;
+    }
+    .notes-status.is-ok {
+      color: #9be7bf;
+    }
+    .notes-progress {
+      margin-top: 0.6rem;
+      height: 6px;
+      border-radius: 999px;
+      background: #ffffff1a;
+      overflow: hidden;
+      display: none;
+    }
+    .notes-progress span {
+      display: block;
+      height: 100%;
+      width: 40%;
+      background: linear-gradient(90deg, #8a9dff, #bdd1ff);
+      animation: notesProgress 1.1s ease-in-out infinite;
+    }
+    .is-loading .notes-progress { display: block; }
+    .sample-links {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .sample-links a {
+      font-size: 0.85rem;
+      color: #bdd1ff;
+      text-decoration: underline;
+    }
+    @keyframes notesProgress {
+      0% { transform: translateX(-60%); }
+      100% { transform: translateX(220%); }
+    }
+  </style>
+</head>
+<body>
+  <div id="navSlot"></div>
+
+  <main class="section">
+    <div class="container">
+      <section class="module-hero reveal">
+        <h2>Auto Lecture Note Generator</h2>
+        <p class="muted">Audio -> Speech-to-Text -> NLP Summary -> Keywords -> PDF Export</p>
+        <div class="hero-metrics">
+          <div class="metric"><strong>STT</strong><span class="muted">Speech Processing</span></div>
+          <div class="metric"><strong>NLP</strong><span class="muted">Summary + Keywords</span></div>
+          <div class="metric"><strong>PDF</strong><span class="muted">Export Ready Notes</span></div>
+        </div>
+        <div class="hero-sparks" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="module-anim audio-eq" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </section>
+
+      <section class="card feature-card reveal" style="margin-top:1rem;">
+        <h3>Upload Lecture Audio</h3>
+        <form id="notesForm" class="stack" novalidate>
+          <div class="grid-2">
+            <label>
+              <span>User Name</span>
+              <input id="notesUserName" type="text" placeholder="Enter your name" />
+            </label>
+            <label>
+              <span>User Role</span>
+              <select id="notesUserRole">
+                <option value="student">Student</option>
+                <option value="faculty">Faculty</option>
+                <option value="admin">Administrative</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>Lecture Audio (wav/mp3/m4a/ogg/webm/aac/flac)</span>
+            <input id="notesAudio" type="file" accept=".wav,.mp3,.m4a,.ogg,.webm,.aac,.flac,audio/*" required />
+          </label>
+          <div id="notesMeta" class="notes-meta">No file selected.</div>
+          <div id="notesStatus" class="notes-status"></div>
+          <div class="sample-links">
+            <a href="assets/samples/programming-test.wav" download>Sample 1: Programming Basics</a>
+            <a href="assets/samples/python-functions-test.wav" download>Sample 2: Python Functions</a>
+          </div>
+          <div class="notes-progress"><span></span></div>
+          <button type="submit" class="btn btn-primary">Generate Notes</button>
+          <p id="notesNotice" class="muted"></p>
+        </form>
+      </section>
+
+      <section class="grid-2" style="margin-top: 1rem;">
+        <article class="card feature-card reveal">
+          <h3>Summary</h3>
+          <p id="summaryText" class="muted">No summary yet.</p>
+          <h4>Keywords</h4>
+          <p id="keywordsText" class="muted">No keywords yet.</p>
+          <a id="pdfLink" class="btn btn-secondary" href="#" style="display:none; margin-top: 0.8rem;">Download PDF</a>
+        </article>
+        <article class="card feature-card reveal">
+          <h3>Transcript</h3>
+          <p id="transcriptText" class="muted">No transcript yet.</p>
+          <p id="transcriptSource" class="muted" style="margin-top:0.6rem;"></p>
+        </article>
+      </section>
+
+      <section class="card feature-card reveal" style="margin-top: 1rem;">
+        <h3>Recent Generated Notes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>User</th><th>Role</th><th>Source File</th><th>Keywords</th></tr>
+            </thead>
+            <tbody id="notesHistoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footerSlot"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        if (window.CampusApp && typeof window.CampusApp.attachLayout === "function") {
+          window.CampusApp.attachLayout("lecture-notes.html");
+        }
+      } catch (_) {
+        // keep page functional even if layout fails
+      }
+
+      const form = document.getElementById("notesForm");
+      const notice = document.getElementById("notesNotice");
+      const summaryText = document.getElementById("summaryText");
+      const keywordsText = document.getElementById("keywordsText");
+      const transcriptText = document.getElementById("transcriptText");
+      const transcriptSource = document.getElementById("transcriptSource");
+      const pdfLink = document.getElementById("pdfLink");
+      const historyBody = document.getElementById("notesHistoryBody");
+      const meta = document.getElementById("notesMeta");
+      const status = document.getElementById("notesStatus");
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const backendStartCommand = "py -3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload";
+      const MAX_AUDIO_SECONDS = 300;
+      const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
+      const getBackendBase = () => localStorage.getItem("campusai_api_base") || "http://127.0.0.1:8000";
+
+      if (!window.CampusData) {
+        notice.textContent = "CampusData not loaded. Hard refresh (Ctrl+F5) and retry.";
+        return;
+      }
+
+      function renderLatestNote(note) {
+        if (!note) return;
+        summaryText.textContent = note.summary || "No summary available.";
+        keywordsText.textContent = (note.keywords || []).join(", ") || "No keywords.";
+        transcriptText.textContent = note.transcript || "No transcript available.";
+        transcriptSource.textContent = note.transcript_source
+          ? `Transcript Source: ${String(note.transcript_source).toUpperCase()}`
+          : "";
+        if (note.pdf_download_url) {
+          pdfLink.style.display = "inline-block";
+          pdfLink.href = `${getBackendBase()}${note.pdf_download_url}`;
+        } else {
+          pdfLink.style.display = "none";
+          pdfLink.removeAttribute("href");
+        }
+      }
+
+      async function refreshHistory() {
+        const result = await CampusData.listLectureNotes();
+        if (result.status !== "ok") {
+          historyBody.innerHTML = `<tr><td colspan="5">Backend offline. Start: ${backendStartCommand}</td></tr>`;
+          return;
+        }
+        const notes = result.data.notes || [];
+        if (!notes.length) {
+          historyBody.innerHTML = `<tr><td colspan="5">No notes generated yet.</td></tr>`;
+          return;
+        }
+        renderLatestNote(notes[0]);
+        historyBody.innerHTML = notes.map(item => `
+          <tr>
+            <td>${item.id}</td>
+            <td>${item.user_name || "-"}</td>
+            <td>${item.user_role || "-"}</td>
+            <td>${item.source_file}</td>
+            <td>${(item.keywords || []).join(", ") || "-"}</td>
+          </tr>
+        `).join("");
+      }
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
+        const units = ["B", "KB", "MB", "GB"];
+        let idx = 0;
+        let value = bytes;
+        while (value >= 1024 && idx < units.length - 1) {
+          value /= 1024;
+          idx += 1;
+        }
+        return `${value.toFixed(value >= 10 || idx === 0 ? 0 : 1)} ${units[idx]}`;
+      }
+
+      function formatDuration(seconds) {
+        if (!Number.isFinite(seconds) || seconds <= 0) return "Unknown duration";
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.round(seconds % 60).toString().padStart(2, "0");
+        return `${mins}:${secs}`;
+      }
+
+      async function refreshBackendStatus() {
+        const health = await CampusData.getAuthStatus();
+        if (health.status === "ok" && health.data?.mode === "online") {
+          status.textContent = `Backend connected: ${health.data.base}`;
+          status.className = "notes-status is-ok";
+          return true;
+        }
+        status.textContent = `Backend offline. Start: ${backendStartCommand}`;
+        status.className = "notes-status is-error";
+        return false;
+      }
+
+      document.getElementById("notesAudio").addEventListener("change", () => {
+        const audioInput = document.getElementById("notesAudio");
+        const file = audioInput.files && audioInput.files[0];
+        if (!file) {
+          meta.textContent = "No file selected.";
+          return;
+        }
+        meta.textContent = `File: ${file.name} (${formatBytes(file.size)})`;
+        status.textContent = "Ready to generate.";
+        status.className = "notes-status";
+        const audio = document.createElement("audio");
+        audio.preload = "metadata";
+        audio.onloadedmetadata = () => {
+          const duration = formatDuration(audio.duration);
+          meta.textContent = `File: ${file.name} (${formatBytes(file.size)}) | Duration: ${duration}`;
+          if (file.size > MAX_AUDIO_BYTES) {
+            notice.textContent = "Audio is too large. Keep it under 25 MB.";
+            status.textContent = "Choose a smaller file.";
+            status.className = "notes-status is-error";
+          } else if (audio.duration > MAX_AUDIO_SECONDS) {
+            notice.textContent = "Audio is too long for reliable real-time notes. Keep it under 5 minutes.";
+            status.textContent = "Choose audio between 10 seconds and 5 minutes.";
+            status.className = "notes-status is-error";
+          }
+          URL.revokeObjectURL(audio.src);
+        };
+        audio.src = URL.createObjectURL(file);
+      });
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const audioInput = document.getElementById("notesAudio");
+        if (!audioInput.files || !audioInput.files.length) {
+          notice.textContent = "Please choose an audio file.";
+          return;
+        }
+        const file = audioInput.files[0];
+        if (file.size > MAX_AUDIO_BYTES) {
+          notice.textContent = "Audio is too large. Keep it under 25 MB.";
+          status.textContent = "Upload blocked.";
+          status.className = "notes-status is-error";
+          return;
+        }
+        const userName = document.getElementById("notesUserName").value.trim();
+        const userRole = document.getElementById("notesUserRole").value;
+
+        const payload = new FormData();
+        payload.append("audio", file);
+        payload.append("user_name", userName);
+        payload.append("user_role", userRole);
+
+        notice.textContent = "Uploading and transcribing...";
+        status.textContent = "Uploading audio...";
+        status.className = "notes-status";
+        form.classList.add("is-loading");
+        if (submitBtn) submitBtn.disabled = true;
+        const result = await CampusData.processLectureAudio(payload);
+        if (result.status !== "ok") {
+          notice.textContent = `Failed: ${result.error}`;
+          status.textContent = `Upload failed. Start backend with: ${backendStartCommand}`;
+          status.className = "notes-status is-error";
+          transcriptSource.textContent = "";
+          form.classList.remove("is-loading");
+          if (submitBtn) submitBtn.disabled = false;
+          return;
+        }
+
+        const data = result.data;
+        renderLatestNote(data);
+        notice.textContent = `Notes generated successfully. Note ID: ${data.note_id} (${result.source.toUpperCase()})`;
+        status.textContent = "Processing complete.";
+        status.className = "notes-status is-ok";
+        form.classList.remove("is-loading");
+        if (submitBtn) submitBtn.disabled = false;
+        refreshHistory();
+      });
+
+      (function applyLoggedInUser() {
+        try {
+          const user = JSON.parse(localStorage.getItem("campusai_user") || "{}");
+          const nameInput = document.getElementById("notesUserName");
+          const roleInput = document.getElementById("notesUserRole");
+          if (user.name) {
+            nameInput.value = user.name;
+            nameInput.setAttribute("readonly", "readonly");
+            nameInput.title = "Auto-filled from logged-in user";
+          }
+          if (user.role && roleInput) {
+            roleInput.value = String(user.role).toLowerCase();
+          }
+        } catch {
+          // ignore session parse issues
+        }
+      })();
+
+      notice.textContent = "Page ready. Upload audio and click Generate Notes.";
+      refreshBackendStatus();
+      refreshHistory();
+    });
+  </script>
+</body>
+</html>

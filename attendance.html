@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusAI | AI-Powered Attendance</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="navSlot"></div>
+
+  <main class="section">
+    <div class="container">
+      <section class="attendance-hero card reveal">
+        <div>
+          <p class="badge ok">Feature Module</p>
+          <h1 class="attendance-title">AI-Powered Attendance System</h1>
+          <p class="subtitle">Smart, secure, and automated attendance using Face Recognition and GPS validation.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="student-dashboard.html">Try Demo</a>
+            <a class="btn btn-secondary" href="architecture.html">View Architecture</a>
+          </div>
+        </div>
+        <div class="attendance-visual" aria-hidden="true">
+          <div class="attendance-ring"></div>
+          <div class="attendance-ring ring-2"></div>
+          <div class="face-core">
+            <svg viewBox="0 0 64 64" role="img">
+              <path d="M32 6c9.5 0 17 7.5 17 17v8c0 10.8-7.5 19-17 19s-17-8.2-17-19v-8c0-9.5 7.5-17 17-17zm0 5c-6.7 0-12 5.3-12 12v8c0 8.1 5.3 14 12 14s12-5.9 12-14v-8c0-6.7-5.3-12-12-12zm-9 17h6v6h-6zm12 0h6v6h-6zM24 43h16v4H24z"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tight">
+        <article class="card reveal">
+          <h3>Overview</h3>
+          <p class="muted">The AI-Powered Attendance module automates attendance using advanced face recognition and GPS-based validation. It eliminates proxy attendance, improves accuracy, and provides real-time analytics for academic monitoring.</p>
+        </article>
+      </section>
+
+      <section class="section section-tight">
+        <h3>Try Attendance Demo</h3>
+        <div class="card reveal">
+          <div class="camera-box">
+            <video id="cameraPreview" autoplay playsinline muted></video>
+            <canvas id="faceCanvas" width="320" height="220"></canvas>
+          </div>
+          <div class="demo-grid">
+            <label>
+              <span>Student ID</span>
+              <input id="demoStudentId" type="number" min="1" value="101" />
+            </label>
+            <button id="startCameraBtn" class="btn btn-secondary" type="button">Start Camera</button>
+            <button id="captureFaceBtn" class="btn btn-secondary" type="button" disabled>Capture Face</button>
+            <button id="gpsValidateBtn" class="btn btn-secondary" type="button">Validate GPS</button>
+            <button id="markAttendanceBtn" class="btn btn-primary" type="button" disabled>Mark Attendance</button>
+          </div>
+          <div class="demo-status-row">
+            <span id="faceStatus" class="badge warn">Face Pending</span>
+            <span id="gpsStatus" class="badge warn">GPS Pending</span>
+            <span id="attendanceResult" class="badge">Result Pending</span>
+          </div>
+          <p id="demoMessage" class="muted">Complete Face Capture and GPS Validation to enable attendance marking.</p>
+        </div>
+      </section>
+
+      <section class="section section-tight">
+        <h3>How It Works</h3>
+        <div class="grid-3">
+          <article class="card step-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4zm2 2v8h12V6zm3 10h6v2H9z"/></svg></div>
+            <h4>Face Capture</h4>
+            <p class="muted">Webcam captures student image for identity verification.</p>
+          </article>
+          <article class="card step-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2c5 0 9 4 9 9 0 3-1.5 5.6-3.8 7.2L12 22l-5.2-3.8A8.9 8.9 0 0 1 3 11c0-5 4-9 9-9zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></div>
+            <h4>Face Recognition</h4>
+            <p class="muted">AI matches facial embeddings with enrolled profiles.</p>
+          </article>
+          <article class="card step-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></div>
+            <h4>GPS Validation</h4>
+            <p class="muted">Location check confirms presence within campus boundary.</p>
+          </article>
+          <article class="card step-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="m9 16.2-3.5-3.5L4 14.2 9 19l11-11-1.5-1.5z"/></svg></div>
+            <h4>Attendance Marking</h4>
+            <p class="muted">Secure automated attendance gets recorded instantly.</p>
+          </article>
+          <article class="card step-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M3 3h2v18H3zm4 10h3v8H7zm5-6h3v14h-3zm5 3h3v11h-3z"/></svg></div>
+            <h4>Data Analytics</h4>
+            <p class="muted">Attendance trends are analyzed for timely interventions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-tight">
+        <h3>Technologies Used</h3>
+        <div class="grid-3">
+          <article class="card reveal"><h4>Computer Vision (CNN Models)</h4><p class="muted">Face feature extraction and robust recognition pipeline.</p></article>
+          <article class="card reveal"><h4>Face Recognition Algorithms</h4><p class="muted">Embedding comparison and confidence-based identity checks.</p></article>
+          <article class="card reveal"><h4>GPS Geofencing</h4><p class="muted">Campus-zone validation to prevent remote proxy marking.</p></article>
+          <article class="card reveal"><h4>REST API Integration</h4><p class="muted">Secure backend endpoints for attendance and reports.</p></article>
+          <article class="card reveal"><h4>Machine Learning Analytics</h4><p class="muted">Risk and trend detection for attendance behavior.</p></article>
+        </div>
+      </section>
+
+      <section class="section section-tight">
+        <h3>Analytics Dashboard Preview</h3>
+        <div class="dashboard-grid">
+          <article class="card reveal">
+            <h4>Attendance Percentage</h4>
+            <div class="progress"><span style="width: 89%;"></span></div>
+            <p class="muted">Current overall attendance: 89%</p>
+          </article>
+          <article class="card reveal">
+            <h4>Risk Alert</h4>
+            <p><span class="badge danger">High Risk</span></p>
+            <p class="muted">12 students below 65% attendance threshold.</p>
+          </article>
+        </div>
+        <div class="grid-2" style="margin-top: 1rem;">
+          <article class="card reveal">
+            <h4>Monthly Attendance Trend</h4>
+            <div class="mini-bars">
+              <span style="height: 58%;"></span>
+              <span style="height: 65%;"></span>
+              <span style="height: 73%;"></span>
+              <span style="height: 79%;"></span>
+              <span style="height: 88%;"></span>
+              <span style="height: 84%;"></span>
+            </div>
+          </article>
+          <article class="card reveal">
+            <h4>Subject-wise Breakdown</h4>
+            <p class="muted">Mathematics</p>
+            <div class="progress"><span style="width: 92%;"></span></div>
+            <p class="muted">AI & ML</p>
+            <div class="progress"><span style="width: 86%;"></span></div>
+            <p class="muted">Operating Systems</p>
+            <div class="progress"><span style="width: 81%;"></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-tight grid-2">
+        <article class="card reveal">
+          <h3>Security</h3>
+          <ul class="muted clean-list">
+            <li>Anti-proxy detection</li>
+            <li>Encrypted biometric storage</li>
+            <li>Role-based access control</li>
+            <li>Secure API endpoints</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <h3>Benefits</h3>
+          <div class="benefits-grid muted">
+            <p>&#10003; Eliminates manual attendance</p>
+            <p>&#10003; Prevents proxy</p>
+            <p>&#10003; Saves faculty time</p>
+            <p>&#10003; Real-time monitoring</p>
+            <p>&#10003; Improves discipline</p>
+            <p>&#10003; Data-driven decisions</p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div id="footerSlot"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    CampusApp.attachLayout("attendance.html");
+
+    const faceStatus = document.getElementById("faceStatus");
+    const gpsStatus = document.getElementById("gpsStatus");
+    const attendanceResult = document.getElementById("attendanceResult");
+    const demoMessage = document.getElementById("demoMessage");
+    const studentIdInput = document.getElementById("demoStudentId");
+    const cameraPreview = document.getElementById("cameraPreview");
+    const faceCanvas = document.getElementById("faceCanvas");
+    const startCameraBtn = document.getElementById("startCameraBtn");
+    const captureFaceBtn = document.getElementById("captureFaceBtn");
+    const gpsValidateBtn = document.getElementById("gpsValidateBtn");
+    const markAttendanceBtn = document.getElementById("markAttendanceBtn");
+    const faceCtx = faceCanvas.getContext("2d");
+
+    let faceCaptured = false;
+    let gpsValidated = false;
+    let cameraStream = null;
+    let currentLatitude = null;
+    let currentLongitude = null;
+    let currentAccuracy = null;
+    let geofence = null;
+    let faceSignature = null;
+
+    (async function loadGeofence() {
+      const info = await CampusData.getAttendanceGeofence();
+      if (info.status !== "ok") {
+        demoMessage.textContent = "Unable to load college geofence from backend.";
+        return;
+      }
+      geofence = info.data;
+      demoMessage.textContent = `Geofence loaded: ${geofence.name} (${Math.round(geofence.radius_meters)}m radius).`;
+    })();
+
+    function updateMarkState() {
+      markAttendanceBtn.disabled = !(faceCaptured && gpsValidated);
+    }
+
+    startCameraBtn.addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        demoMessage.textContent = "Camera API not available. Use a supported browser/device.";
+        return;
+      }
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: true });
+        cameraPreview.srcObject = cameraStream;
+        captureFaceBtn.disabled = false;
+        demoMessage.textContent = "Camera started. Click Capture Face.";
+      } catch {
+        demoMessage.textContent = "Camera permission denied. Live capture is mandatory.";
+      }
+    });
+
+    captureFaceBtn.addEventListener("click", () => {
+      if (!(cameraStream && cameraPreview.videoWidth > 0 && cameraPreview.videoHeight > 0)) {
+        demoMessage.textContent = "Live camera stream not available. Start camera first.";
+        return;
+      }
+      faceCanvas.width = cameraPreview.videoWidth;
+      faceCanvas.height = cameraPreview.videoHeight;
+      faceCtx.drawImage(cameraPreview, 0, 0, faceCanvas.width, faceCanvas.height);
+      faceSignature = computeFaceSignature(faceCanvas);
+
+      faceCaptured = true;
+      faceStatus.textContent = "Face Captured";
+      faceStatus.className = "badge ok";
+      demoMessage.textContent = "Face capture successful. Proceed with GPS validation.";
+      updateMarkState();
+    });
+
+    gpsValidateBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        gpsValidated = false;
+        gpsStatus.textContent = "GPS Unavailable";
+        gpsStatus.className = "badge danger";
+        demoMessage.textContent = "Geolocation is unavailable. Use a device/browser with GPS.";
+        return;
+      }
+      demoMessage.textContent = "Reading GPS with high accuracy...";
+      if (!geofence) {
+        gpsValidated = false;
+        gpsStatus.textContent = "Config Missing";
+        gpsStatus.className = "badge danger";
+        demoMessage.textContent = "Geofence settings not loaded from backend yet.";
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        position => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          currentAccuracy = Number(position.coords.accuracy || 0);
+          const distance = haversineMeters(lat, lon, geofence.latitude, geofence.longitude);
+          currentLatitude = lat;
+          currentLongitude = lon;
+
+          gpsValidated = true;
+          gpsStatus.textContent = `GPS Captured (${Math.round(distance)}m)`;
+          gpsStatus.className = "badge ok";
+          if (currentAccuracy > 1000) {
+            demoMessage.textContent = `GPS captured with low accuracy (~${Math.round(currentAccuracy)}m), but marking is enabled.`;
+          } else {
+            demoMessage.textContent = "GPS captured successfully. You can now mark attendance.";
+          }
+          updateMarkState();
+        },
+        () => {
+          gpsValidated = false;
+          gpsStatus.textContent = "GPS Denied";
+          gpsStatus.className = "badge danger";
+          demoMessage.textContent = "GPS permission denied. Attendance cannot be marked.";
+          updateMarkState();
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 0
+        }
+      );
+    });
+
+    markAttendanceBtn.addEventListener("click", async () => {
+      const studentId = Number(studentIdInput.value || 101);
+      if (!faceCaptured || !gpsValidated || currentLatitude === null || currentLongitude === null) {
+        demoMessage.textContent = "Complete live face capture and GPS capture first.";
+        return;
+      }
+      attendanceResult.textContent = "Processing...";
+      attendanceResult.className = "badge warn";
+      demoMessage.textContent = "Calling attendance API...";
+
+      const result = await CampusData.markAttendanceDemo(
+        studentId,
+        currentLatitude,
+        currentLongitude,
+        faceCaptured,
+        faceSignature
+      );
+      if (result.status !== "ok") {
+        attendanceResult.textContent = "Rejected";
+        attendanceResult.className = "badge danger";
+        demoMessage.textContent = `Attendance rejected: ${result.error}`;
+        return;
+      }
+
+      const status = result?.data?.status || "Unknown";
+      const isPresent = status.toLowerCase().includes("present");
+      attendanceResult.textContent = status;
+      attendanceResult.className = `badge ${isPresent ? "ok" : "danger"}`;
+      demoMessage.textContent = `Attendance marked. Distance from campus center: ${result.data.distance_meters}m.`;
+    });
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) *
+          Math.cos(lat2 * Math.PI / 180) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+
+    function computeFaceSignature(canvas) {
+      const tiny = document.createElement("canvas");
+      const size = 8;
+      tiny.width = size;
+      tiny.height = size;
+      const ctx = tiny.getContext("2d");
+      ctx.drawImage(canvas, 0, 0, size, size);
+      const pixels = ctx.getImageData(0, 0, size, size).data;
+
+      const gray = [];
+      for (let i = 0; i < pixels.length; i += 4) {
+        gray.push(Math.round((pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3));
+      }
+      const avg = gray.reduce((a, b) => a + b, 0) / gray.length;
+      const bits = gray.map(v => (v >= avg ? "1" : "0")).join("");
+
+      let hex = "";
+      for (let i = 0; i < bits.length; i += 4) {
+        hex += Number.parseInt(bits.slice(i, i + 4), 2).toString(16);
+      }
+      return hex;
+    }
+
+    window.addEventListener("beforeunload", () => {
+      if (!cameraStream) return;
+      cameraStream.getTracks().forEach(track => track.stop());
+    });
+  </script>
+</body>
+</html>

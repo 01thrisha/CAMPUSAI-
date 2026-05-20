@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusAI | Registration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="navSlot"></div>
+
+  <main class="section">
+    <div class="container auth-shell">
+      <section class="auth-illustration card reveal">
+        <h2>New Registration</h2>
+        <p class="muted">Create your account first. Login will authenticate only against registered data.</p>
+        <div class="auth-art" aria-hidden="true"></div>
+      </section>
+
+      <section class="auth-form card reveal">
+        <h2>Create Your Account</h2>
+        <p class="muted">Choose role and enter required details.</p>
+        <form id="registerForm" class="stack" novalidate>
+          <label>
+            <span>Register As</span>
+            <select id="registerRole">
+              <option value="student">Student</option>
+              <option value="faculty">Faculty</option>
+              <option value="admin">Administrative</option>
+            </select>
+          </label>
+          <div id="registerDynamicFields" class="stack"></div>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+          <p id="registerNotice" class="muted"></p>
+          <p class="muted">Already registered? <a href="login.html" class="inline-link">Go to login</a></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="footerSlot"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    CampusApp.attachLayout("register.html");
+    CampusApp.setupRegisterPage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>CampusAI | AI Project Evaluator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .eval-wrap { padding: 2rem 0; }
+    .eval-head h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); }
+    .eval-head p { margin-top: 0.4rem; color: var(--text-muted); }
+    .eval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+    .eval-form label span { display: block; margin-bottom: 0.35rem; font-weight: 700; }
+    .eval-form textarea { min-height: 190px; resize: vertical; }
+    .result-empty {
+      min-height: 320px; border: 1px dashed #ffffff2f; border-radius: 14px;
+      display: grid; place-items: center; color: var(--text-muted); text-align: center; padding: 1rem;
+    }
+    .score-box {
+      background: #0f234d; border: 1px solid #2f5fb9; border-radius: 12px; padding: 0.8rem;
+      display: grid; gap: 0.45rem;
+    }
+    @media (max-width: 980px) { .eval-grid { grid-template-columns: 1fr; } }
+   
+  .bar-bg {
+    width: 100%;
+    background: #333;
+    border-radius: 10px;
+    margin-top: 5px;
+  }
+
+  .bar-fill {
+    height: 10px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #4caf50, #00e676);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  #techTags span {
+    background: #1e3a8a;
+    padding: 5px 10px;
+    margin: 3px;
+    display: inline-block;
+    border-radius: 8px;
+    font-size: 12px;
+.score-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.score-grid div {
+  background: #122a5c;
+  padding: 6px;
+  border-radius: 6px;
+}
+  </style>
+</head>
+<body>
+  <div id="navSlot"></div>
+
+  <main class="section eval-wrap">
+    <div class="container">
+      <header class="eval-head reveal">
+        <a class="muted" href="student-dashboard.html"><- Back to Dashboard</a>
+        <section class="module-hero" style="margin-top:0.7rem;">
+          <h1>AI Project Evaluator</h1>
+          <p>Instant AI-powered analysis and practical recommendations.</p>
+          <div class="hero-metrics">
+            <div class="metric"><strong>Uniqueness</strong><span class="muted">Idea Similarity Check</span></div>
+            <div class="metric"><strong>Feasibility</strong><span class="muted">Build Risk Estimate</span></div>
+            <div class="metric"><strong>Guidance</strong><span class="muted">Improvement Suggestions</span></div>
+          </div>
+          <div class="hero-sparks" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="module-anim project-radar" aria-hidden="true"></div>
+        </section>
+      </header>
+
+      <section class="eval-grid">
+        <article class="card feature-card eval-form reveal">
+          <h3>Project Details</h3>
+          <label>
+            <span>Project Title</span>
+            <input id="projectTitle" type="text" placeholder="e.g., AI for Crop Disease Detection" />
+          </label>
+          <label>
+            <span>Project Description</span>
+            <textarea id="projectDesc" placeholder="Describe goals, users, features, and expected outcomes..."></textarea>
+          </label>
+          <button id="evaluateBtn" class="btn btn-primary">Evaluate Project</button>
+          <p id="evalNotice" class="muted"></p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <h3>Analysis Output</h3>
+<div id="resultPane" class="result-empty">
+  <div id="defaultMsg">
+    <p>Enter project details and click <strong>Evaluate Project</strong></p>
+    <p class="muted">AI analysis will appear here.</p>
+  </div>
+  <input type="file" id="projectFile" accept=".pdf" />
+  <button onclick="downloadPDF()" class="btn btn-primary">
+  Download Report (PDF)
+</button>
+
+  <div id="resultContent" style="display:none;">
+    
+    <!-- Overall Score -->
+    <div class="score-box">
+      <h3 id="projTitle"></h3>
+      <h2 id="overallScore"></h2>
+    </div>
+    <div class="score-box">
+  <strong>Performance Graph</strong>
+  <canvas id="scoreChart"></canvas>
+</div>
+
+    <!-- Scores -->
+    <div class="score-box">
+<div class="score-grid">
+  <div>Innovation: 82%</div>
+  <div>Complexity: 76%</div>
+  <div>Impact: 88%</div>
+  <div>Difficulty: 70%</div>
+</div>
+      <div>
+        <strong>Feasibility:</strong>
+        <div class="bar-bg">
+          <div id="feasBar" class="bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech Tags -->
+    <div class="score-box">
+      <strong>Technologies Detected:</strong>
+      <div id="techTags"></div>
+    </div>
+
+    <!-- Insights -->
+    <div class="score-box">
+      <strong>Key Insights:</strong>
+      <p id="domain"></p>
+      <p id="impact"></p>
+      <p id="complexity"></p>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="score-box">
+      <strong>Top Recommendations:</strong>
+      <ul id="suggestionsList"></ul>
+    </div>
+   <div class="score-box">
+  <strong>Full AI Report:</strong>
+  <pre id="fullReport"></pre>
+</div>
+  </div>
+</div>            <div>
+              <p>Enter project details and click <strong>Evaluate Project</strong></p>
+              <p class="muted">AI analysis will appear here.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div id="footerSlot"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    CampusApp.attachLayout("project-evaluator.html");
+
+    const titleEl = document.getElementById("projectTitle");
+    const descEl = document.getElementById("projectDesc");
+    const btn = document.getElementById("evaluateBtn");
+    const notice = document.getElementById("evalNotice");
+    const pane = document.getElementById("resultPane");
+
+   btn.addEventListener("click", async () => {
+  const title = titleEl.value.trim();
+  const desc = descEl.value.trim();
+
+  if (!title) {
+    notice.textContent = "Project title is required.";
+    return;
+  }
+
+  notice.textContent = "Evaluating...";
+
+  const result = await CampusData.evaluateProjectIdea(title, desc);
+
+  if (result.status !== "ok") {
+    notice.textContent = result.error || "Evaluation failed.";
+    return;
+  }
+
+  const data = result.data;
+
+  notice.textContent = `Analysis source: ${result.source.toUpperCase()}`;
+
+  // Show result UI
+  document.getElementById("defaultMsg").style.display = "none";
+  document.getElementById("resultContent").style.display = "block";
+
+  document.getElementById("projTitle").innerText = data.title;
+
+  // FIXED SCORE
+  const overall = data.feasibility || 75;
+
+  document.getElementById("overallScore").innerText =
+    `Overall Score: ${overall}/100 ⭐⭐⭐⭐`;
+
+  // Feasibility bar
+  document.getElementById("feasBar").style.width =
+    overall + "%";
+
+  // Technologies (SAFE)
+  const tech = ["Web App"];
+  if (desc.toLowerCase().includes("ai")) tech.push("AI");
+  if (desc.toLowerCase().includes("real-time")) tech.push("Real-Time");
+
+  document.getElementById("techTags").innerHTML =
+    tech.map(t => `<span>${t}</span>`).join("");
+
+  // Insights
+  document.getElementById("domain").innerText = "Domain: General";
+  document.getElementById("impact").innerText =
+    "Impact: " + (overall > 75 ? "High" : "Moderate");
+  document.getElementById("complexity").innerText =
+    "Complexity: Moderate";
+
+  // Recommendations (SAFE)
+  const suggestions = [
+    "Add better UI",
+    "Improve scalability",
+    "Use real-time API"
+  ];
+
+  document.getElementById("suggestionsList").innerHTML =
+    suggestions.map(s => `<li>${s}</li>`).join("");
+
+  // Full report
+  document.getElementById("fullReport").innerText =
+    "Project evaluated successfully. Add backend AI for detailed report.";
+
+  // Chart FIX
+  const ctx = document.getElementById("scoreChart").getContext("2d");
+
+  new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: ["Feasibility"],
+      datasets: [{
+        label: "Score",
+        data: [overall]
+      }]
+    }
+  });
+});
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusAI | Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="navSlot"></div>
+
+  <main class="section">
+    <div class="container">
+      <h2>Admin Dashboard</h2>
+      <p class="muted">Enterprise view of campus analytics, AI risk alerts, and user operations.</p>
+
+      <section class="kpi-row" style="margin-top: 1rem;" id="adminKpis"></section>
+
+      <section class="dashboard-grid" style="margin-top: 1rem;">
+        <div class="stack">
+          <article class="card reveal">
+            <h3>Attendance Statistics</h3>
+            <canvas id="adminAttendanceChart" height="180"></canvas>
+          </article>
+
+          <article class="card reveal">
+            <h3>User Management</h3>
+            <input id="userSearch" type="text" placeholder="Search user" style="margin-bottom: 0.7rem;" />
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Name</th><th>Role</th><th>Identifier</th><th>Department/Role</th><th>Status</th></tr>
+                </thead>
+                <tbody id="userTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack">
+          <article class="card reveal">
+            <h3>AI Risk Prediction Alerts</h3>
+            <div id="riskList" class="stack"></div>
+          </article>
+
+          <article class="card reveal">
+            <h3>System Activity Logs</h3>
+            <ul id="logList" class="muted"></ul>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footerSlot"></div>
+
+  <script src="app.js"></script>
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script>
+    CampusApp.attachLayout("admin-dashboard.html");
+
+    function renderUsers(users) {
+      const body = document.getElementById("userTableBody");
+      body.innerHTML = users.map(u => `
+        <tr>
+          <td>${u.name}</td>
+          <td>${u.role}</td>
+          <td>${u.identifier || "-"}</td>
+          <td>${u.department || "-"}</td>
+          <td>${u.status}</td>
+        </tr>`).join("");
+    }
+
+    (async function loadAdminDashboard() {
+      const result = await CampusData.getAdminDashboardData();
+      const data = result.data;
+
+      document.getElementById("adminKpis").innerHTML = `
+        <div class="kpi reveal"><span class="muted">Students</span><strong>${data.kpi.students}</strong></div>
+        <div class="kpi reveal"><span class="muted">Faculty</span><strong>${data.kpi.faculty}</strong></div>
+        <div class="kpi reveal"><span class="muted">Classes</span><strong>${data.kpi.classes}</strong></div>
+        <div class="kpi reveal"><span class="muted">System Uptime</span><strong>${data.kpi.uptime}</strong></div>
+      `;
+
+      CampusCharts.trendLine(
+        "adminAttendanceChart",
+        ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        data.attendanceSeries,
+        "Campus Attendance %"
+      );
+
+      document.getElementById("riskList").innerHTML = data.risks.map(risk =>
+        `<div class="kpi"><span>${risk.title}</span><div style="margin-top:0.4rem"><span class="badge ${risk.severity}">${risk.severity.toUpperCase()}</span></div></div>`
+      ).join("");
+
+      document.getElementById("logList").innerHTML = data.logs.map(log => `<li>${log}</li>`).join("");
+
+      renderUsers(data.users);
+
+      document.getElementById("userSearch").addEventListener("input", event => {
+        const value = event.target.value.toLowerCase();
+        const filtered = data.users.filter(u =>
+          u.name.toLowerCase().includes(value) ||
+          u.role.toLowerCase().includes(value) ||
+          (u.identifier || "").toLowerCase().includes(value) ||
+          (u.department || "").toLowerCase().includes(value)
+        );
+        renderUsers(filtered);
+      });
+    })();
+  </script>
+</body>
+</html>

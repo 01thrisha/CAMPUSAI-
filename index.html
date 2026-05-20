@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusAI | Home</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .home-shell {
+      padding: 1rem 0 2rem;
+    }
+
+    .home-hero {
+      background: linear-gradient(130deg, #0a1f4a 0%, #0e2c63 45%, #11356f 100%);
+      border: 1px solid #ffffff24;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(3, 12, 32, 0.45);
+    }
+
+    .biet-topbar {
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid #ffffff1e;
+      background: #071938;
+    }
+
+    .biet-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .biet-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #d5defc66;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      color: #061735;
+      font-weight: 900;
+      font-size: 0.95rem;
+      overflow: hidden;
+    }
+
+    .biet-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .biet-logo .fallback {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #d8e4ff 42%, #98abdf 100%);
+    }
+
+    .biet-brand h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #f4f8ff;
+    }
+
+    .biet-brand p {
+      margin: 0.15rem 0 0;
+      color: #c4d4f9;
+      font-size: 0.84rem;
+    }
+
+    .hero-tag {
+      background: #cfdcff;
+      color: #0a1f4a;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+      white-space: nowrap;
+    }
+
+    .campus-life-panel {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .campus-copy {
+      padding: 2rem 1.5rem;
+      color: #e8f0ff;
+    }
+
+    .campus-copy .eyebrow {
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: #9fb5e5;
+      text-transform: uppercase;
+      margin: 0 0 0.7rem;
+    }
+
+    .campus-copy h1 {
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .campus-copy p {
+      color: #d0dcf8;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .campus-image-wrap {
+      min-height: 420px;
+      background: #091a3e;
+      border-left: 1px solid #ffffff1b;
+    }
+
+    .campus-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 980px) {
+      .campus-life-panel,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .campus-image-wrap {
+        min-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="navSlot"></div>
+
+  <main class="section home-shell">
+    <div class="container">
+      <section class="reveal home-hero">
+        <div class="biet-topbar">
+          <div class="biet-brand">
+            <div class="biet-logo" aria-label="BIET Logo">
+              <img src="assets/biet-logo.png" alt="BIET Emblem" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+              <span class="fallback" style="display:none;">BIET</span>
+            </div>
+            <div>
+              <h3>Bharat Institute of Engineering and Technology (BIET)</h3>
+              <p>CampusAI | Intelligent Campus Management</p>
+            </div>
+          </div>
+          <span class="hero-tag">AUTONOMOUS FROM 2025-26</span>
+        </div>
+
+        <div class="campus-life-panel">
+          <div class="campus-copy">
+            <p class="eyebrow">Campus Life</p>
+            <h1>CAMPUS-AI at BIET</h1>
+            <p>
+              Bharat Institute of Engineering and Technology (BIET) is a private engineering college in Mangalpally,
+              Ibrahimpatnam, Hyderabad, Telangana, affiliated with JNTU Hyderabad.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="login.html">Login</a>
+              <a class="btn btn-secondary" href="#homeFeatures">Explore Features</a>
+            </div>
+          </div>
+          <div class="campus-image-wrap">
+            <img src="assets/campusai-hero.jpg" alt="BIET Campus Life" />
+          </div>
+        </div>
+      </section>
+
+      <section class="about-grid reveal">
+        <article class="card">
+          <h3>About BIET</h3>
+          <p class="muted">
+            Established in 2001, BIET is approved by AICTE and affiliated to JNTUH. The campus spans around 120 acres
+            with modern labs, classrooms, library, hostels, sports facilities, and technical events. BIET received
+            autonomous status from the 2025-26 academic year.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Academics and Placements</h3>
+          <p class="muted">
+            BIET offers B.Tech programs including CSE, AI & ML, Data Science, Cyber Security, ECE, EEE, Mechanical,
+            Civil, IT, along with M.Tech and MBA. Campus recruitment includes companies like TCS, Infosys, Wipro,
+            and Cognizant, with outcomes varying by branch, skills, and projects.
+          </p>
+        </article>
+      </section>
+
+      <section class="highlights reveal" style="margin-top:1rem;">
+        <article class="card">
+          <h4>Large Infrastructure</h4>
+          <p class="muted">Extensive campus facilities and modern learning environments.</p>
+        </article>
+        <article class="card">
+          <h4>Strong CSE Tracks</h4>
+          <p class="muted">AI/ML, Data Science, and Cyber Security specializations.</p>
+        </article>
+        <article class="card">
+          <h4>Career Focus</h4>
+          <p class="muted">Regular campus drives and project-based skill development.</p>
+        </article>
+      </section>
+    </div>w
+  </main>
+
+  <section id="homeFeatures" class="section">
+    <div class="container">
+      <h2>All CampusAI Features</h2>
+      <p class="muted">All core modules are visible here on homepage.</p>
+      <div class="grid-3" style="margin-top: 1rem;">
+        <article class="card reveal"><h4>1. AI-Powered Attendance</h4><p class="muted">Face recognition, GPS geofencing, predictive analytics.</p><a class="btn btn-secondary" href="attendance.html">Open Module</a></article>
+        <article class="card reveal"><h4>2. Auto Lecture Note Generator</h4><p class="muted">Speech-to-text, summarization, image recognition.</p><a class="btn btn-secondary" href="lecture-notes.html">Open Module</a></article>
+        <article class="card reveal"><h4>3. AI Study & Revision Buddy</h4><p class="muted">Personalized learning, quizzes, doubt solver.</p><a class="btn btn-secondary" href="study-buddy.html">Open Module</a></article>
+        <article class="card reveal"><h4>4. Faculty Teaching Assistant</h4><p class="muted">Lesson planning, plagiarism detection, question generation.</p><a class="btn btn-secondary" href="faculty-dashboard.html">Open Module</a></article>
+        <article class="card reveal"><h4>5. Real-Time Campus Helpdesk</h4><p class="muted">Multilingual chatbot, WhatsApp/Telegram support.</p><a class="btn btn-secondary" href="chatbot.html">Open Module</a></article>
+        <article class="card reveal"><h4>6. Placement & Career Guide</h4><p class="muted">Internship suggestions, resume generation, skill pathing.</p><a class="btn btn-secondary" href="placement-guide.html">Open Module</a></article>
+        <article class="card reveal"><h4>7. Campus Resource & Event Automation</h4><p class="muted">Smart timetable, library engine, event planner.</p><a class="btn btn-secondary" href="resource-automation.html">Open Module</a></article>
+        <article class="card reveal"><h4>8. AI Project Guide & Evaluator</h4><p class="muted">Project idea validation, proposal generation.</p><a class="btn btn-secondary" href="project-evaluator.html">Open Module</a></article>
+        <article class="card reveal"><h4>9. AI Visual-to-Code Generator</h4><p class="muted">Diagram-to-code, prototype generator.</p><a class="btn btn-secondary" href="visual-to-code.html">Open Module</a></article>
+      </div>
+    </div>
+  </section>
+
+  <div id="footerSlot"></div>
+
+  <script src="app.js"></script>
+  <script>
+    CampusApp.attachLayout("index.html");
+  </script>
+</body>
+</html>
